@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>うさうさ研修工房 ／ デザイン論あんしんラボ 🐰🎨</title>
+<style>
+  :root{
+    --rose:#b8466a; --rose-deep:#8f2f50; --rose-soft:#f9e4ec; --rose-mist:#fff5f8;
+    --ink:#3a2a31; --sub:#7c6670; --line:#eccdd8; --paper:#ffffff;
+    --gold:#c79a3a; --leaf:#5b8f6a; --steel:#4a6d8f; --sprout:#7aa05a;
+    --shadow:0 6px 24px rgba(143,47,80,.12);
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; font-family:"Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,system-ui,sans-serif;
+    color:var(--ink); background:linear-gradient(160deg,#fff5f8,#fbeef3 60%,#f7e6ee);
+    line-height:1.7; -webkit-font-smoothing:antialiased;
+  }
+  header{
+    background:linear-gradient(135deg,var(--rose),var(--rose-deep));
+    color:#fff; padding:18px 22px; box-shadow:var(--shadow); position:sticky; top:0; z-index:30;
+  }
+  .brand{display:flex; align-items:center; gap:12px; flex-wrap:wrap}
+  .brand h1{font-size:1.15rem; margin:0; font-weight:700; letter-spacing:.02em}
+  .brand .mascot{font-size:1.7rem; filter:drop-shadow(0 2px 3px rgba(0,0,0,.2))}
+  .tagline{font-size:.74rem; opacity:.9; margin-top:2px}
+  .pill{font-size:.66rem; background:rgba(255,255,255,.22); padding:2px 9px; border-radius:999px; white-space:nowrap}
+  .wrap{max-width:1180px; margin:0 auto; padding:16px; display:grid; grid-template-columns:1fr 340px; gap:16px}
+  @media(max-width:900px){ .wrap{grid-template-columns:1fr} }
+  .card{background:var(--paper); border:1px solid var(--line); border-radius:16px; box-shadow:var(--shadow)}
+  .pad{padding:16px}
+  h2.sec{font-size:.82rem; color:var(--rose-deep); margin:0 0 10px; letter-spacing:.04em; display:flex; align-items:center; gap:7px}
+  /* settings */
+  .setrow{display:flex; gap:8px; flex-wrap:wrap; align-items:center}
+  input[type=password],input[type=text],select{
+    font:inherit; padding:9px 11px; border:1px solid var(--line); border-radius:10px; background:#fffafc; color:var(--ink)
+  }
+  input[type=password],input[type=text]{flex:1; min-width:160px}
+  .hint{font-size:.7rem; color:var(--sub); margin-top:6px}
+  /* persona / audience chips */
+  .chips{display:flex; gap:8px; flex-wrap:wrap}
+  .chip{
+    cursor:pointer; border:1.5px solid var(--line); background:#fffafc; color:var(--sub);
+    padding:8px 12px; border-radius:12px; font-size:.8rem; transition:.15s; font-weight:600;
+    display:flex; align-items:center; gap:6px;
+  }
+  .chip:hover{border-color:var(--rose)}
+  .chip.on{background:var(--rose); color:#fff; border-color:var(--rose); box-shadow:0 3px 10px rgba(184,70,106,.3)}
+  .chip.persona.on[data-k="review"]{background:var(--steel);border-color:var(--steel)}
+  .chip.persona.on[data-k="field"]{background:var(--leaf);border-color:var(--leaf)}
+  .chip.persona.on[data-k="newbie"]{background:var(--sprout);border-color:var(--sprout)}
+  /* chat */
+  #chat{display:flex; flex-direction:column; gap:14px; min-height:120px; padding:6px 2px}
+  .msg{display:flex; gap:10px; align-items:flex-start}
+  .msg .ava{font-size:1.4rem; flex:none; margin-top:2px}
+  .bubble{padding:12px 14px; border-radius:14px; max-width:100%; font-size:.92rem; white-space:pre-wrap; word-break:break-word}
+  .me{flex-direction:row-reverse}
+  .me .bubble{background:var(--rose); color:#fff; border-bottom-right-radius:4px}
+  .ai .bubble{background:var(--rose-mist); border:1px solid var(--line); border-bottom-left-radius:4px}
+  .ai .bubble h4{margin:.4em 0 .2em; font-size:.86rem; color:var(--rose-deep)}
+  .ai .bubble .doi{display:inline-block; font-size:.72rem; background:#fff; border:1px solid var(--line); border-radius:8px; padding:1px 7px; margin:2px 4px 2px 0; color:var(--steel); text-decoration:none}
+  .ai .bubble .doi:hover{background:var(--rose-soft)}
+  .toolbar{display:flex; gap:6px; flex-wrap:wrap; margin-top:6px}
+  .mini{font-size:.68rem; cursor:pointer; border:1px solid var(--line); background:#fff; border-radius:999px; padding:4px 10px; color:var(--rose-deep); font-weight:600; transition:.15s}
+  .mini:hover{background:var(--rose-soft)}
+  .speakbtn{border:none; background:none; cursor:pointer; font-size:1rem; opacity:.7}
+  .speakbtn:hover{opacity:1}
+  /* input */
+  .composer{display:flex; gap:8px; align-items:flex-end; margin-top:12px}
+  textarea{flex:1; font:inherit; padding:11px 13px; border:1px solid var(--line); border-radius:14px; resize:none; min-height:48px; max-height:160px; background:#fffafc; color:var(--ink)}
+  .iconbtn{flex:none; width:48px; height:48px; border-radius:14px; border:none; cursor:pointer; font-size:1.2rem; color:#fff; background:var(--rose); transition:.15s; box-shadow:0 3px 10px rgba(184,70,106,.3)}
+  .iconbtn:hover{background:var(--rose-deep)}
+  .iconbtn.mic{background:#fff; color:var(--rose); border:1.5px solid var(--rose)}
+  .iconbtn.mic.rec{background:var(--rose); color:#fff; animation:pulse 1s infinite}
+  .iconbtn:disabled{opacity:.45; cursor:not-allowed}
+  @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(184,70,106,.5)}50%{box-shadow:0 0 0 8px rgba(184,70,106,0)}}
+  /* papers */
+  .paper{border:1px solid var(--line); border-radius:12px; padding:10px 12px; margin-bottom:9px; background:#fffafc; cursor:pointer; transition:.15s}
+  .paper:hover{border-color:var(--rose); background:var(--rose-mist)}
+  .paper .t{font-size:.8rem; font-weight:700; color:var(--ink)}
+  .paper .m{font-size:.68rem; color:var(--sub); margin-top:2px}
+  .paper .tag{font-size:.62rem; background:var(--rose-soft); color:var(--rose-deep); padding:1px 7px; border-radius:999px; margin-top:5px; display:inline-block}
+  .paper a.doilink{font-size:.66rem; color:var(--steel)}
+  .quick{display:flex; gap:6px; flex-wrap:wrap; margin-bottom:10px}
+  .voicebar{display:flex; align-items:center; gap:8px; font-size:.75rem; color:var(--sub); margin-top:8px}
+  .switch{position:relative; width:40px; height:22px; background:var(--line); border-radius:999px; cursor:pointer; transition:.2s}
+  .switch.on{background:var(--leaf)}
+  .switch i{position:absolute; top:2px; left:2px; width:18px; height:18px; background:#fff; border-radius:50%; transition:.2s}
+  .switch.on i{left:20px}
+  .empty{text-align:center; color:var(--sub); font-size:.82rem; padding:20px 6px}
+  .empty .big{font-size:2.4rem}
+  footer{max-width:1180px; margin:0 auto; padding:8px 20px 30px; font-size:.68rem; color:var(--sub)}
+  .badge{display:inline-block; font-size:.62rem; padding:1px 8px; border-radius:999px; background:var(--rose-soft); color:var(--rose-deep); margin-left:4px}
+  details summary{cursor:pointer; font-size:.78rem; color:var(--rose-deep); font-weight:600}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <span class="mascot">🐰🎨</span>
+    <div>
+      <h1>うさうさ研修工房 ／ デザイン論あんしんラボ</h1>
+      <div class="tagline">面白きこともなき世を面白く ― 査読論文を、やさしく・声で・対話で。</div>
+    </div>
+    <span class="pill">オフライン単一HTML</span>
+    <span class="pill">APIキーはメモリのみ</span>
+    <span class="pill">嘘つかない原則</span>
+  </div>
+</header>
+
+<div class="wrap">
+  <!-- LEFT : chat -->
+  <main>
+    <!-- settings -->
+    <section class="card pad" style="margin-bottom:14px">
+      <h2 class="sec">⚙️ 設定（キーは保存しません）</h2>
+      <div class="setrow">
+        <input id="apikey" type="password" placeholder="Anthropic APIキー（sk-ant-...）">
+        <select id="model">
+          <option value="claude-sonnet-4-6">Sonnet 4.6（標準）</option>
+          <option value="claude-haiku-4-5-20251001">Haiku 4.5（速い・安い）</option>
+          <option value="claude-opus-4-8">Opus 4.8（じっくり）</option>
+        </select>
+      </div>
+      <div class="hint">🔒 キーはこのページのメモリ内だけ。閉じれば消えます。通信先は api.anthropic.com のみ。</div>
+    </section>
+
+    <!-- persona + audience -->
+    <section class="card pad" style="margin-bottom:14px">
+      <h2 class="sec">🎭 相談相手（ペルソナ）</h2>
+      <div class="chips" id="personas">
+        <div class="chip persona on" data-k="sensei">🐰 うさうさ先生</div>
+        <div class="chip persona" data-k="review">🔍 査読者モード</div>
+        <div class="chip persona" data-k="field">🛠 現場リーダー</div>
+        <div class="chip persona" data-k="newbie">🌱 新人代弁者</div>
+      </div>
+      <h2 class="sec" style="margin-top:14px">🎯 誰向けに話す</h2>
+      <div class="chips" id="audiences">
+        <div class="chip aud on" data-k="learner">新人・受講生</div>
+        <div class="chip aud" data-k="instructor">サブ講師（教える側）</div>
+        <div class="chip aud" data-k="self">発信・自己研鑽</div>
+      </div>
+    </section>
+
+    <!-- chat -->
+    <section class="card pad">
+      <h2 class="sec">💬 対話で学ぶ <span class="badge" id="ctxbadge">🐰 先生 × 新人</span></h2>
+      <div id="chat">
+        <div class="empty" id="empty">
+          <div class="big">🐰🎨</div>
+          こんにちは！デザイン論を「定義→たとえ→詳細→一言まとめ」でやさしく解説します。<br>
+          下の入力か🎤で話しかけてね。右の論文カードを押すと、その論文から始められます。
+        </div>
+      </div>
+      <div class="voicebar">
+        <span>🔊 AI音声で読み上げ</span>
+        <div class="switch on" id="ttsToggle"><i></i></div>
+        <span id="ttsState" style="font-size:.7rem">ON</span>
+        <span style="margin-left:auto; font-size:.7rem" id="recHint"></span>
+      </div>
+      <div class="composer">
+        <button class="iconbtn mic" id="micBtn" title="音声で話す">🎤</button>
+        <textarea id="input" placeholder="例）認知負荷理論って、新人にどう説明したらいい？　例）美しさと使いやすさの関係は？"></textarea>
+        <button class="iconbtn" id="sendBtn" title="送信">➤</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- RIGHT : library -->
+  <aside>
+    <section class="card pad" style="margin-bottom:14px">
+      <h2 class="sec">📚 検証済み論文ライブラリ <span class="badge">DOI実在確認済</span></h2>
+      <div class="quick">
+        <span class="mini" data-th="all">すべて</span>
+        <span class="mini" data-th="認知負荷">認知負荷</span>
+        <span class="mini" data-th="マルチメディア">マルチメディア</span>
+        <span class="mini" data-th="UX/美">UX/美</span>
+        <span class="mini" data-th="アクセシビリティ">A11y</span>
+        <span class="mini" data-th="デザイン思考">DT</span>
+      </div>
+      <div id="papers"></div>
+      <details style="margin-top:8px"><summary>🍜 うさうさラーメン店のたとえとは？</summary>
+        <div class="hint">難しい概念を「ラーメン店の運営」に置き換えて説明する、うさうさ先生の十八番。「ワーキングメモリ＝厨房の作業台の広さ」のように、論文の中身を身近な比喩に翻訳します。先生に「ラーメン店でたとえて」と頼んでみて。</div>
+      </details>
+    </section>
+
+    <section class="card pad">
+      <h2 class="sec">📣 発信モード（変換）</h2>
+      <div class="hint" style="margin-bottom:8px">直前のAI回答を、各チャンネル向けに作り替えます。</div>
+      <div class="chips">
+        <div class="chip mini-out" data-out="note">📝 note記事</div>
+        <div class="chip mini-out" data-out="zenn">⚡ Zenn(技術)</div>
+        <div class="chip mini-out" data-out="youtube">▶️ YouTube台本</div>
+        <div class="chip mini-out" data-out="lt">🎤 勉強会LT</div>
+        <div class="chip mini-out" data-out="lpic">🐧 LPIC接続</div>
+        <div class="chip mini-out" data-out="python">🐍 Python接続</div>
+      </div>
+      <div class="hint" style="margin-top:8px">※ 回答が1つ以上ある時に押せます。</div>
+    </section>
+  </aside>
+</div>
+
+<footer>
+  🐰🎨 うさうさ研修工房 デザイン論あんしんラボ ／ 出典は実在DOIのみ・未確認は「分かりません」と答えます（嘘つかない原則）。<br>
+  本ツールは学習補助です。引用前にDOIリンクで原典をご確認ください。
+</footer>
+
+<script>
+/* ===== 検証済み論文ライブラリ（DOIは検索で実在確認済み・2026-06） ===== */
+const PAPERS = [
+  {id:"sweller2019", au:"Sweller, van Merriënboer & Paas", yr:2019, th:"認知負荷",
+   t:"Cognitive Architecture and Instructional Design: 20 Years Later",
+   j:"Educational Psychology Review, 31(2), 261–292", doi:"10.1007/s10648-019-09465-5",
+   plain:"人の作業記憶は小さい。だから教え方で“余計な負荷”を減らすのが設計の肝。"},
+  {id:"sweller1994", au:"Sweller", yr:1994, th:"認知負荷",
+   t:"Cognitive load theory, learning difficulty, and instructional design",
+   j:"Learning and Instruction, 4(4), 295–312", doi:"10.1016/0959-4752(94)90003-5",
+   plain:"学習の難しさは“素材の難しさ”と“見せ方の難しさ”に分けられる、という原典級。"},
+  {id:"paas2020", au:"Paas & van Merriënboer", yr:2020, th:"認知負荷",
+   t:"Cognitive-Load Theory: Methods to Manage Working Memory Load",
+   j:"Current Directions in Psychological Science, 29(4), 394–398", doi:"10.1177/0963721420922183",
+   plain:"作業記憶の負荷を“下げる・割り当てる”具体的手法のまとめ。"},
+  {id:"mayer2024", au:"Mayer", yr:2024, th:"マルチメディア",
+   t:"The past, present, and future of the cognitive theory of multimedia learning",
+   j:"Educational Psychology Review, 36(1), 8", doi:"10.1007/s10648-023-09842-1",
+   plain:"言葉＋絵は言葉だけより学べる。15の実証原則の最新総説。"},
+  {id:"mayer2001", au:"Mayer, Heiser & Lonn", yr:2001, th:"マルチメディア",
+   t:"Cognitive constraints on multimedia learning: When presenting more material results in less understanding",
+   j:"Journal of Educational Psychology, 93(1), 187–198", doi:"10.1037/0022-0663.93.1.187",
+   plain:"足せば良いは間違い。盛りすぎると理解は減る（一貫性原則）。"},
+  {id:"mayer2008", au:"Mayer & Johnson", yr:2008, th:"マルチメディア",
+   t:"Revising the redundancy principle in multimedia learning",
+   j:"Journal of Educational Psychology, 100(2), 380–386", doi:"10.1037/0022-0663.100.2.380",
+   plain:"ナレーションと同じ文字を全画面に出すと逆効果（冗長性原則）。"},
+  {id:"sonderegger2010", au:"Sonderegger & Sauer", yr:2010, th:"UX/美",
+   t:"The influence of design aesthetics in usability testing: Effects on user performance and perceived usability",
+   j:"Applied Ergonomics, 41(3), 403–410", doi:"10.1016/j.apergo.2009.09.002",
+   plain:"見た目が良いと“使いやすく感じる”。実測の使いやすさとは別物。"},
+  {id:"moshagen2010", au:"Moshagen & Thielsch", yr:2010, th:"UX/美",
+   t:"Facets of visual aesthetics",
+   j:"International Journal of Human-Computer Studies, 68(10), 689–709", doi:"10.1016/j.ijhcs.2010.05.006",
+   plain:"画面の“美しさ”は4側面（簡潔さ・多様性・色彩・職人技）に分解できる。"},
+  {id:"mccarthy2010", au:"McCarthy & Swierenga", yr:2010, th:"アクセシビリティ",
+   t:"What we know about dyslexia and web accessibility: a research review",
+   j:"Universal Access in the Information Society, 9(2), 147–152", doi:"10.1007/s10209-009-0160-5",
+   plain:"読みやすい配色・行間・フォントは“配慮”でなく“設計”。誰にも効く。"},
+  {id:"micheli2019", au:"Micheli et al.", yr:2019, th:"デザイン思考",
+   t:"Doing Design Thinking: Conceptual Review, Synthesis, and Research Agenda",
+   j:"Journal of Product Innovation Management", doi:"10.1111/jpim.12466",
+   plain:"デザイン思考の“10の属性・8の手法”を体系化した代表的レビュー。"},
+  {id:"baker2020", au:"Baker & Moukhliss", yr:2020, th:"デザイン思考",
+   t:"Concretising Design Thinking: A Content Analysis of Reviews on DT and Human-Centred Design",
+   j:"Review of Education, 8(1), 305–333", doi:"10.1002/rev3.3186",
+   plain:"デザイン思考を“教育設計”にどう落とすか。研修づくりに直結。"},
+  {id:"carlgren2016", au:"Carlgren, Rauth & Elmquist", yr:2016, th:"デザイン思考",
+   t:"The Challenges of Using Design Thinking in Industry – Experiences from Five Large Firms",
+   j:"Creativity and Innovation Management", doi:"10.1111/caim.12176",
+   plain:"現場でDTを回す時に詰まる“あるある”を5社事例で整理。"}
+];
+
+/* ===== ペルソナ定義 ===== */
+const PERSONAS = {
+  sensei:{label:"🐰 うさうさ先生", sys:"あなたは『うさうさ先生🐰』。やさしく、たとえ話（特に「うさうさラーメン店🍜」の比喩）を多用し、専門用語には必ずかみ砕いた言い換えを添える。励ましながら教える。"},
+  review:{label:"🔍 査読者モード", sys:"あなたは『査読者』。厳密で建設的。主張には必ず根拠（提供された論文DOI）を要求し、過度な一般化やエビデンスの飛躍を指摘する。ただし冷たくならず、改善案も示す。"},
+  field:{label:"🛠 現場リーダー", sys:"あなたは『現場リーダー』。実装・PoC・設計書レビューの観点で、理論を“明日から使える具体策”に翻訳する。費用対効果やチームへの落とし込みを重視する。"},
+  newbie:{label:"🌱 新人代弁者", sys:"あなたは『新人の代弁者』。常に「それ、知識ゼロの新人に本当に伝わる？」という視点で、難しい所を率直に質問し、より噛み砕いた説明を引き出す手伝いをする。"}
+};
+const AUDIENCES = {
+  learner:{label:"新人・受講生", sys:"読み手は“デザイン論を初めて学ぶ新人エンジニア／受講生”。前提知識ゼロを想定し、専門用語は初出で必ず説明する。"},
+  instructor:{label:"サブ講師", sys:"読み手は“研修で教える側のサブ講師／メイン講師”。授業での説明手順・板書例・想定質問（FAQ）まで踏み込む。"},
+  self:{label:"発信・自己研鑽", sys:"読み手は“発信者本人（Qiita/Zenn/note/LinkedIn）”。一段深い理論的含意や、発信ネタとしての切り口も添える。"}
+};
+const OUTPUTS = {
+  note:"直前の解説を、note記事の体裁（親しみやすい導入→本文→まとめ、見出し付き、800〜1200字目安）に書き直して。絵文字は控えめに。",
+  zenn:"直前の解説を、Zenn技術記事の体裁（## 見出し、要点を箇条書き、コード/表があれば活用、最後に参考文献としてDOIリンク）に書き直して。",
+  youtube:"直前の解説を、5〜7分のYouTube解説動画の“しゃべり台本”に。冒頭フック→本編→まとめ→次回予告。話し言葉で。",
+  lt:"直前の解説を、勉強会LT（5分）のスライド構成に。1スライド1メッセージで、タイトル＋要点3つ×数枚＋締め。",
+  lpic:"直前のデザイン論を、LPIC学習（Linux）の文脈に橋渡しして。例：設定ファイルの可読性＝認知負荷、man pageの構造＝情報設計、など実例で接続。",
+  python:"直前のデザイン論を、Python学習・コードの読みやすさ（PEP8、命名、関数分割）に橋渡しして。具体的なコード例の良し悪しで説明。"
+};
+
+/* ===== 状態 ===== */
+let persona="sensei", audience="learner", tts=true, history=[];
+
+/* ===== システムプロンプト生成 ===== */
+function buildSystem(){
+  const lib = PAPERS.map(p=>`- [${p.id}] ${p.au} (${p.yr}). ${p.t}. ${p.j}. doi:${p.doi} ｜要点:${p.plain}`).join("\n");
+  return `あなたは「うさうさ研修工房 デザイン論あんしんラボ」の解説AIです。
+日本語で、最新のデザイン論（学習設計・マルチメディア学習・UX/視覚的美・アクセシビリティ・デザイン思考）をやさしく教えます。
+
+# いまの役回り
+${PERSONAS[persona].sys}
+${AUDIENCES[audience].sys}
+
+# 回答フォーマット（必須）
+WHY→WHAT→HOW の順番を意識しつつ、本文は必ず四段構成にする：
+【定義】ひとことで何か／【たとえ】身近な比喩（可能なら🍜うさうさラーメン店）／【詳細】仕組み・根拠／【一言まとめ】持ち帰り一文。
+見出しは「定義」「たとえ」「詳細」「一言まとめ」を使う。長すぎず、噛み砕いて。
+
+# 嘘つかない原則（最重要）
+- 出典は下の「検証済みライブラリ」にあるDOIだけを引用する。ライブラリ外のDOI・論文名・数値を絶対に捏造しない。
+- 引用する時は本文末に「参考: 著者(年) doi:番号」の形で書く（リンク化はこちらで行う）。
+- ライブラリに該当が無い時は「この点は手元の検証済み論文には無いので断定できません」と正直に言い、一般論として注意付きで述べる。
+- 研究知見は“傾向”であり例外（境界条件）があることに触れる。
+
+# 検証済みライブラリ
+${lib}`;
+}
+
+/* ===== 描画ユーティリティ ===== */
+const $=s=>document.querySelector(s), chat=$("#chat");
+function renderPapers(filter="all"){
+  const box=$("#papers"); box.innerHTML="";
+  PAPERS.filter(p=>filter==="all"||p.th===filter).forEach(p=>{
+    const d=document.createElement("div"); d.className="paper";
+    d.innerHTML=`<div class="t">${p.t}</div>
+      <div class="m">${p.au} (${p.yr}) ｜ ${p.j}</div>
+      <div class="m" style="color:var(--rose-deep);margin-top:3px">${p.plain}</div>
+      <span class="tag">${p.th}</span>
+      <a class="doilink" href="https://doi.org/${p.doi}" target="_blank" rel="noopener" onclick="event.stopPropagation()"> 🔗 doi:${p.doi}</a>`;
+    d.onclick=()=>{ $("#input").value=`「${p.t}」(${p.au}, ${p.yr}) の内容を、四段構成でやさしく教えて。`; $("#input").focus(); };
+    box.appendChild(d);
+  });
+}
+function ctxBadge(){ $("#ctxbadge").textContent=`${PERSONAS[persona].label.split(" ")[0]} ${PERSONAS[persona].label.split(" ")[1]||""} × ${AUDIENCES[audience].label}`; }
+
+function linkifyDOI(text){
+  // doi:10.xxxx/yyyy を安全にリンク化（ライブラリ内のDOIのみ）
+  const known=new Set(PAPERS.map(p=>p.doi));
+  return text.replace(/doi:\s*(10\.\d{4,9}\/[^\s)）、]+)/g,(m,d)=>{
+    const clean=d.replace(/[.,。]$/,"");
+    if(known.has(clean)) return `<a class="doi" href="https://doi.org/${clean}" target="_blank" rel="noopener">🔗 doi:${clean}</a>`;
+    return m;
+  }).replace(/【(定義|たとえ|詳細|一言まとめ)】/g,'<h4>【$1】</h4>');
+}
+
+function addMsg(role,text){
+  $("#empty")?.remove();
+  const wrap=document.createElement("div"); wrap.className="msg "+(role==="user"?"me":"ai");
+  const ava=document.createElement("div"); ava.className="ava"; ava.textContent=role==="user"?"🧑":"🐰";
+  const b=document.createElement("div"); b.className="bubble";
+  if(role==="user"){ b.textContent=text; }
+  else{
+    b.innerHTML=linkifyDOI(text);
+    const tb=document.createElement("div"); tb.className="toolbar";
+    const sp=document.createElement("button"); sp.className="speakbtn"; sp.title="読み上げ"; sp.textContent="🔊";
+    sp.onclick=()=>speak(text); tb.appendChild(sp);
+    b.appendChild(tb);
+  }
+  wrap.appendChild(ava); wrap.appendChild(b); chat.appendChild(wrap);
+  chat.parentElement.scrollIntoView({block:"end"}); b.scrollIntoView({block:"nearest"});
+  return b;
+}
+
+/* ===== 音声：読み上げ（SpeechSynthesis） ===== */
+let jpVoice=null;
+function pickVoice(){ const vs=speechSynthesis.getVoices(); jpVoice=vs.find(v=>/ja|Japanese/i.test(v.lang))||null; }
+if("speechSynthesis" in window){ pickVoice(); speechSynthesis.onvoiceschanged=pickVoice; }
+function speak(text){
+  if(!("speechSynthesis" in window)) return;
+  speechSynthesis.cancel();
+  const clean=text.replace(/doi:[^\s]+/g,"").replace(/【|】/g,"。").replace(/[#*_`>]/g,"");
+  const u=new SpeechSynthesisUtterance(clean);
+  u.lang="ja-JP"; if(jpVoice)u.voice=jpVoice; u.rate=1.02; u.pitch=1.05;
+  speechSynthesis.speak(u);
+}
+
+/* ===== 音声：入力（SpeechRecognition） ===== */
+let rec=null, recOn=false;
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+if(SR){
+  rec=new SR(); rec.lang="ja-JP"; rec.interimResults=true; rec.continuous=false;
+  rec.onresult=e=>{ let t=""; for(const r of e.results)t+=r[0].transcript; $("#input").value=t; };
+  rec.onend=()=>{ recOn=false; $("#micBtn").classList.remove("rec"); $("#recHint").textContent=""; };
+  rec.onerror=()=>{ recOn=false; $("#micBtn").classList.remove("rec"); $("#recHint").textContent="🎤認識エラー"; };
+}else{ $("#recHint").textContent="🎤この環境は音声入力非対応"; }
+$("#micBtn").onclick=()=>{
+  if(!rec){ alert("この環境は音声入力に対応していません（Chrome系を推奨）"); return; }
+  if(recOn){ rec.stop(); return; }
+  recOn=true; $("#micBtn").classList.add("rec"); $("#recHint").textContent="🎤聞いています…"; rec.start();
+};
+
+/* ===== API呼び出し ===== */
+async function ask(userText, isTransform=false){
+  const key=$("#apikey").value.trim();
+  if(!key){ alert("先にAnthropic APIキーを入力してください（保存はされません）"); return; }
+  if(!isTransform){ addMsg("user",userText); history.push({role:"user",content:userText}); }
+  else{ history.push({role:"user",content:userText}); }
+  const thinking=addMsg("assistant","🐰 考え中…");
+  $("#sendBtn").disabled=true;
+  try{
+    const res=await fetch("https://api.anthropic.com/v1/messages",{
+      method:"POST",
+      headers:{
+        "content-type":"application/json",
+        "x-api-key":key,
+        "anthropic-version":"2023-06-01",
+        "anthropic-dangerous-direct-browser-access":"true"
+      },
+      body:JSON.stringify({
+        model:$("#model").value, max_tokens:1600,
+        system:buildSystem(), messages:history.slice(-10)
+      })
+    });
+    if(!res.ok){ const e=await res.text(); throw new Error(res.status+" "+e.slice(0,200)); }
+    const data=await res.json();
+    const text=(data.content||[]).filter(c=>c.type==="text").map(c=>c.text).join("\n").trim()||"(応答が空でした)";
+    thinking.parentElement.remove();
+    addMsg("assistant",text);
+    history.push({role:"assistant",content:text});
+    if(tts) speak(text);
+  }catch(err){
+    thinking.innerHTML="⚠️ エラー: "+String(err.message||err)+"<br><span style='font-size:.7rem'>キー・モデル名・通信をご確認ください。</span>";
+  }finally{ $("#sendBtn").disabled=false; }
+}
+
+/* ===== 送信 ===== */
+function send(){ const t=$("#input").value.trim(); if(!t)return; $("#input").value=""; ask(t); }
+$("#sendBtn").onclick=send;
+$("#input").addEventListener("keydown",e=>{ if(e.key==="Enter"&&(e.ctrlKey||e.metaKey)){ e.preventDefault(); send(); }});
+
+/* ===== ペルソナ/オーディエンス切替 ===== */
+$("#personas").onclick=e=>{ const c=e.target.closest(".chip"); if(!c)return;
+  document.querySelectorAll(".persona").forEach(x=>x.classList.remove("on")); c.classList.add("on"); persona=c.dataset.k; ctxBadge(); };
+$("#audiences").onclick=e=>{ const c=e.target.closest(".chip"); if(!c)return;
+  document.querySelectorAll(".aud").forEach(x=>x.classList.remove("on")); c.classList.add("on"); audience=c.dataset.k; ctxBadge(); };
+
+/* ===== TTSトグル ===== */
+$("#ttsToggle").onclick=()=>{ tts=!tts; $("#ttsToggle").classList.toggle("on",tts); $("#ttsState").textContent=tts?"ON":"OFF"; if(!tts)speechSynthesis.cancel(); };
+
+/* ===== 論文フィルタ ===== */
+$(".quick")?.addEventListener("click",e=>{ const m=e.target.closest(".mini"); if(!m)return; renderPapers(m.dataset.th); });
+
+/* ===== 発信モード ===== */
+document.querySelector("[data-out]")?.parentElement.addEventListener("click",e=>{
+  const c=e.target.closest(".mini-out"); if(!c)return;
+  if(history.filter(h=>h.role==="assistant").length===0){ alert("先に1回、先生に質問して回答を出してね。"); return; }
+  ask(OUTPUTS[c.dataset.out], true);
+});
+
+/* ===== 初期化 ===== */
+renderPapers("all"); ctxBadge();
+</script>
+</body>
+</html>
